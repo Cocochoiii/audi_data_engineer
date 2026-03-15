@@ -1,0 +1,27 @@
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Java
+**/target/
+**/.mvn/wrapper/maven-wrapper.jar
+.m2/
+
+# Python
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+*.pyc
+
+# Node / k6 artifacts
+node_modules/
+
+# Logs and runtime
+*.log
+tmp/
+data/
+
+# Local env files
+.env
+.env.*

@@ -1,0 +1,38 @@
+services:
+  gateway:
+    build:
+      context: ../gateway-springboot
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      AUTOPULSE_API_KEY: dev-api-key
+      AUTOPULSE_MAX_RPM: 500000
+    ports:
+      - "8080:8080"
+    networks:
+      - default
+
+  processor:
+    build:
+      context: ../processor-springboot
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      AUTOPULSE_SHARD_COUNT: 8
+    ports:
+      - "8081:8081"
+    networks:
+      - default
+
+  rules:
+    build:
+      context: ../rules-flask
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      VALIDATED_TOPIC: telemetry.validated
+      ALERTS_TOPIC: alerts
+      ANOMALY_THRESHOLD: 95
+    ports:
+      - "5000:5000"
+    networks:
+      - default
