@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rules
+  namespace: autopulse
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: rules
+  template:
+    metadata:
+      labels:
+        app: rules
+    spec:
+      containers:
+        - name: rules
+          image: autopulse/rules:latest
+          ports:
+            - containerPort: 5000
+          env:
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: kafka:9092
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 5000
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rules
+  namespace: autopulse
+spec:
+  selector:
+    app: rules
+  ports:
+    - port: 80
+      targetPort: 5000

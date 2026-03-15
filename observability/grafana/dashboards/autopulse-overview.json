@@ -1,0 +1,43 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Gateway Request Rate",
+      "targets": [
+        {
+          "expr": "rate(http_server_requests_seconds_count{application=\"gateway-springboot\"}[1m])",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Processor Validation Throughput",
+      "targets": [
+        {
+          "expr": "rate(autopulse_processor_validated_total[1m])",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      }
+    }
+  ],
+  "schemaVersion": 39,
+  "title": "AutoPulse Platform Overview",
+  "version": 1
+}

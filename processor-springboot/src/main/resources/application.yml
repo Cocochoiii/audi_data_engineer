@@ -1,0 +1,31 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: processor-springboot
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+autopulse:
+  sharding:
+    shards: ${AUTOPULSE_SHARD_COUNT:8}
+  kafka:
+    topics:
+      raw: telemetry.raw
+      validated: telemetry.validated
+      deadletter: deadletter
